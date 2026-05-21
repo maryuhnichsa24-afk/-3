@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВТБ Анимация</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #0a2240; /* Фирменный темно-синий цвет ВТБ */
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        /* 1. Анимация Логотипа */
+        .logo-container {
+            transform: translateX(-150vw); /* Старт далеко слева за экраном */
+            transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .logo-container.animate {
+            transform: translateX(0); /* Центрирование */
+        }
+
+        .vtb-logo {
+            width: 180px;
+            height: auto;
+        }
+
+        /* 2. Анимация Строк Объявления */
+        .announcement {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .line {
+            font-size: 24px;
+            font-weight: bold;
+            opacity: 0;
+            transform: translateY(20px); /* Появление снизу вверх из пустоты */
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .line.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 3. Анимация Кнопки из точки */
+        .btn-container {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .buy-btn {
+            background-color: #00AAFF; /* Голубой цвет ВТБ */
+            color: #ffffff;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); /* Эффект пружины */
+            
+            /* Исходное состояние: кнопка сжата в точку */
+            width: 0px;
+            height: 0px;
+            font-size: 0px;
+            opacity: 0;
+        }
+
+        .buy-btn.animate {
+            /* Финальное состояние */
+            width: 200px;
+            height: 55px;
+            font-size: 18px;
+            opacity: 1;
+        }
+
+        .buy-btn:hover {
+            background-color: #0088cc;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Логотип ВТБ (Официальная SVG геометрия крыльев) -->
+        <div class="logo-container" id="logo">
+            <svg class="vtb-logo" viewBox="0 0 400 130" xmlns="w3.org">
+                <!-- Синие крылья ВТБ -->
+                <path d="M0 20 L110 20 L80 65 L0 65 Z" fill="#00AAFF"/>
+                <path d="M125 20 L275 20 L245 65 L155 65 Z" fill="#FFFFFF"/>
+                <path d="M0 77 L230 77 L200 122 L0 122 Z" fill="#00AAFF"/>
+                <!-- Текстовая часть (упрощенный шрифт ВТБ для примера) -->
+                <text x="290" y="75" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="65">ВТБ</text>
+            </svg>
+        </div>
+
+        <!-- Строки объявления -->
+        <div class="announcement">
+            <div class="line" id="line1">Выгодный кредит наличными</div>
+            <div class="line" id="line2">От 4.5% годовых на всё</div>
+        </div>
+
+        <!-- Кнопка -->
+        <div class="btn-container">
+            <button class="buy-btn" id="buyBtn">Купить</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const logo = document.getElementById("logo");
+            const line1 = document.getElementById("line1");
+            const line2 = document.getElementById("line2");
+            const buyBtn = document.getElementById("buyBtn");
+
+            // Тайминги для поочередного включения анимаций (каскад)
+            
+            // 1. Сразу запускаем выезд логотипа
+            setTimeout(() => {
+                logo.classList.add("animate");
+            }, 200);
+
+            // 2. Через 1.2 сек (когда встал логотип) появляется первая строка
+            setTimeout(() => {
+                line1.classList.add("animate");
+            }, 1400);
+
+            // 3. Через 1.9 сек появляется вторая строка
+            setTimeout(() => {
+                line2.classList.add("animate");
+            }, 2100);
+
+            // 4. Через 2.8 сек из точки вырастает кнопка "Купить"
+            setTimeout(() => {
+                buyBtn.classList.add("animate");
+            }, 2800);
+        });
+    </script>
+</body>
+</html>
